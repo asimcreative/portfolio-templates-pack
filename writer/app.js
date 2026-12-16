@@ -145,7 +145,7 @@
     <ul class="books">${each(b.items, (book) => `
       <li class="book">
         <div class="book-cover" aria-hidden="true">
-          <svg class="book-cover-bg" viewBox="0 0 2 3" width="160" height="240" preserveAspectRatio="none" focusable="false"><rect width="2" height="3" fill="${safeColor(book.color, '#9b2226')}"/></svg>
+          <svg class="book-cover-bg" viewBox="0 0 2 3" width="160" height="240" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="2" height="3" fill="${safeColor(book.color, '#9b2226')}"/></svg>
           <span class="book-cover-title">${esc(book.title)}</span>
           <span class="book-cover-author">${esc(d.person.name)}</span>
         </div>

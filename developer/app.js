@@ -34,12 +34,19 @@
     return `<a${cls} href="${esc(url)}"${rel}>${esc(item.label)}</a>`;
   }
 
-  /** mailto: link with the visitor's message prefilled, so the form works on any static host. */
+  /**
+   * mailto: link with the visitor's message prefilled, so the form works on any static host.
+   * Fields other than name, email, message and subject are listed above the message.
+   */
   function mailtoHref(to, fields) {
     const f = fields || {};
+    const known = ['name', 'email', 'message', 'subject'];
+    const details = Object.keys(f)
+      .filter((key) => !known.includes(key) && String(f[key]).trim())
+      .map((key) => `${key.charAt(0).toUpperCase()}${key.slice(1).replace(/[-_]/g, ' ')}: ${String(f[key]).trim()}`);
     const subject = f.subject || `Project enquiry from ${f.name || 'your website'}`;
     const signature = [f.name, f.email ? `<${f.email}>` : ''].filter(Boolean).join(' ');
-    const body = [String(f.message || '').trim(), signature].filter(Boolean).join('\n\n');
+    const body = [details.join('\n'), String(f.message || '').trim(), signature].filter(Boolean).join('\n\n');
     return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -176,6 +183,8 @@
   }
 
   const slots = { brand: renderBrand, nav: renderNav, main: renderMain, footer: renderFooter };
+  const behaviours = [];
+  const extras = { renderMain };
 
   /* ---------- behaviour (browser only) ---------- */
 
@@ -235,13 +244,14 @@
     initTheme(doc, data.meta.storageKey);
     initMenu(doc);
     initContactForm(doc, data.person.email);
+    behaviours.forEach((init) => init(doc, data));
     // The sections did not exist when the browser first looked for #hash, so jump now.
     const id = root.location && decodeURIComponent(root.location.hash.slice(1));
     const target = id && doc.getElementById(id);
     if (target) target.scrollIntoView();
   }
 
-  root.PortfolioTemplate = { esc, safeUrl, mailtoHref, slots, renderMain, mount };
+  root.PortfolioTemplate = Object.assign({ esc, safeUrl, mailtoHref, slots, mount }, extras);
 
   if (root.document && root.PORTFOLIO_CONTENT) mount(root.document, root.PORTFOLIO_CONTENT);
 })(typeof window !== 'undefined' ? window : globalThis);

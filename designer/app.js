@@ -7,7 +7,6 @@
 (function (root) {
   'use strict';
 
-
   /* ---------- helpers ---------- */
 
   const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -35,15 +34,21 @@
     return `<a${cls} href="${esc(url)}"${rel}>${esc(item.label)}</a>`;
   }
 
-  /** mailto: link with the visitor's message prefilled, so the form works on any static host. */
+  /**
+   * mailto: link with the visitor's message prefilled, so the form works on any static host.
+   * Fields other than name, email, message and subject are listed above the message.
+   */
   function mailtoHref(to, fields) {
     const f = fields || {};
+    const known = ['name', 'email', 'message', 'subject'];
+    const details = Object.keys(f)
+      .filter((key) => !known.includes(key) && String(f[key]).trim())
+      .map((key) => `${key.charAt(0).toUpperCase()}${key.slice(1).replace(/[-_]/g, ' ')}: ${String(f[key]).trim()}`);
     const subject = f.subject || `Project enquiry from ${f.name || 'your website'}`;
     const signature = [f.name, f.email ? `<${f.email}>` : ''].filter(Boolean).join(' ');
-    const body = [String(f.message || '').trim(), signature].filter(Boolean).join('\n\n');
+    const body = [details.join('\n'), String(f.message || '').trim(), signature].filter(Boolean).join('\n\n');
     return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
-
 
   /* ---------- render ---------- */
 

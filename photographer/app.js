@@ -265,7 +265,7 @@
       <ul class="socials">${each(c.socials, (s) => `<li>${link(s)}</li>`)}</ul>
     </div>
     <form class="contact-form" action="#" data-contact-form>
-      <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field-row">
         <div class="field"><label for="cf-shoot">Type of shoot</label><select id="cf-shoot" name="shoot">${each(c.shootTypes, (t) => `<option>${esc(t)}</option>`)}</select></div>

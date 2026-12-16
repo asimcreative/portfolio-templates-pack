@@ -6,7 +6,7 @@
  */
 window.PORTFOLIO_CONTENT = {
   meta: {
-    title: 'Bilal Ahmed Photography | Landscape, wedding and portrait photographer in Pakistan',
+    title: 'Bilal Ahmed | Landscape and wedding photographer in Pakistan',
     description: 'Bilal Ahmed is a landscape, wedding and portrait photographer based in Islamabad, shooting across Hunza, Skardu, Lahore and Karachi. View the gallery and book a shoot.',
     url: 'https://asimcreative.github.io/portfolio-templates-pack/photographer/',
     storageKey: 'ptp-theme-photographer',

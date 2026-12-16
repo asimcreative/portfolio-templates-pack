@@ -92,7 +92,7 @@ for (const dir of templateDirs()) {
   });
 
   test(`${dir}: title and description are a sensible length for search results`, () => {
-    assert.ok(content.meta.title.length >= 20 && content.meta.title.length <= 90, `title is ${content.meta.title.length} chars`);
+    assert.ok(content.meta.title.length >= 20 && content.meta.title.length <= 70, `title is ${content.meta.title.length} chars`);
     assert.ok(content.meta.description.length >= 70 && content.meta.description.length <= 200, `description is ${content.meta.description.length} chars`);
   });
 }

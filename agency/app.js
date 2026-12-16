@@ -164,8 +164,7 @@
   function renderPlans(d, currency) {
     const code = currency || defaultCurrency(d);
     return each(d.pricing.plans, (plan) => `
-      <li class="plan${plan.featured ? ' is-featured' : ''}">
-        ${plan.featured ? '<p class="plan-flag">Most popular</p>' : ''}
+      <li class="plan${plan.featured ? ' is-featured' : ''}">${plan.featured ? '\n        <p class="plan-flag">Most popular</p>' : ''}
         <h3>${esc(plan.name)}</h3>
         <p class="plan-price"><span class="amount">${esc(formatMoney(plan.prices[code], code, d.meta.currencies))}</span> <span class="period">${esc(plan.period)}</span></p>
         <ul>${each(plan.features, (f) => `<li>${esc(f)}</li>`)}</ul>
@@ -237,9 +236,9 @@
       <p class="contact-email">Or email <a href="mailto:${esc(email)}">${esc(email)}</a></p>
     </div>
     <form class="contact-form" action="#" data-contact-form>
-      <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="cf-company">Company</label><input id="cf-company" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="cf-company">Company</label><input id="cf-company" name="company" type="text" autocomplete="organization"></div>
       <div class="field"><label for="cf-service">Service</label><select id="cf-service" name="service">${options(c.services)}</select></div>
       <div class="field"><label for="cf-budget">Budget</label><select id="cf-budget" name="budget">${options(c.budgets)}</select></div>
       <div class="field field-wide"><label for="cf-message">Project details</label><textarea id="cf-message" name="message" rows="4" required></textarea></div>

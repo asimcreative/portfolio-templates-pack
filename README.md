@@ -2,8 +2,7 @@
 
 Five free, responsive **single-page portfolio website templates** for a **developer**, **designer**, **photographer**, **writer** and **freelance agency**, in plain HTML, CSS and vanilla JavaScript. Each one has light and dark mode, is accessible and keyboard friendly, makes zero external requests, and keeps **all of its content in one `content.js` file**, so you can build your personal website without touching the markup.
 
-[![Live demo](https://img.shields.io/badge/demo-live-3a3ae0)](https://asimcreative.github.io/portfolio-templates-pack/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Live demo](https://img.shields.io/badge/demo-live-3a3ae0)](https://asimcreative.github.io/portfolio-templates-pack/) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 ![HTML CSS JS](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JS-orange)
 [![CI](https://github.com/asimcreative/portfolio-templates-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/portfolio-templates-pack/actions/workflows/ci.yml)
@@ -116,20 +115,15 @@ npm test
 
 ## FAQ
 
-**Do I need Node.js or a build tool?**
-No. Node is only used for the optional preview server, the export and the tests. The templates are static files.
+**Do I need Node.js or a build tool?** No. Node is only used for the optional preview server, the export and the tests. The templates are static files.
 
-**Why is the content in JavaScript and not in the HTML?**
-So you can update your portfolio by editing one tidy data file, and so the same data can drive filters, the lightbox and the currency switch. If you want the content inside the HTML for crawlers or visitors without JavaScript, run `npm run export`.
+**Why is the content in JavaScript and not in the HTML?** So you can update your portfolio by editing one tidy data file, and so the same data can drive filters, the lightbox and the currency switch. If you want the content inside the HTML for crawlers or visitors without JavaScript, run `npm run export`.
 
-**Can I use a template for a client or commercial project?**
-Yes. The project is MIT licensed. A credit link is welcome but not required; you can remove the "Template by" line in `renderFooter`.
+**Can I use a template for a client or commercial project?** Yes. The project is MIT licensed. A credit link is welcome but not required; you can remove the "Template by" line in `renderFooter`.
 
-**How do I add a section?**
-Add the data to `content.js`, write a `renderSomething(d)` function in `app.js` that returns HTML (always pass text through `esc()`), add it to `renderMain`, and add a nav item pointing at its id.
+**How do I add a section?** Add the data to `content.js`, write a `renderSomething(d)` function in `app.js` that returns HTML (always pass text through `esc()`), add it to `renderMain`, and add a nav item pointing at its id.
 
-**Will it work in old browsers?**
-The templates target current Chrome, Edge, Firefox and Safari, including mid-range Android phones. `color-mix()` and `backdrop-filter` are progressive enhancements.
+**Will it work in old browsers?** The templates target current Chrome, Edge, Firefox and Safari, including mid-range Android phones. `color-mix()` and `backdrop-filter` are progressive enhancements.
 
 ## Contributing
 

@@ -79,7 +79,7 @@ main:focus { outline: none; }
 
 code { font-family: var(--mono); }
 
-.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.wrap { width: calc(100% - 2 * clamp(1.25rem, 3vw, 3rem)); margin-inline: auto; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;

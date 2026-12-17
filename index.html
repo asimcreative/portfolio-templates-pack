@@ -3,17 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio Templates Pack | 5 free HTML portfolio website templates</title>
-  <meta name="description" content="Five free, responsive portfolio website templates for developers, designers, photographers, writers and freelance agencies. Plain HTML, CSS and JavaScript, light and dark mode, all content in one file. MIT licensed.">
+  <title>Portfolio Website Templates: 5 Free HTML Templates</title>
+  <meta name="description" content="Five free, responsive portfolio website templates for developers, designers, photographers, writers and agencies in plain HTML, CSS and JavaScript.">
   <link rel="canonical" href="https://asimcreative.github.io/portfolio-templates-pack/">
+  <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121216" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Portfolio Templates Pack">
   <meta property="og:title" content="Portfolio Templates Pack: 5 free HTML portfolio templates">
   <meta property="og:description" content="Developer, designer, photographer, writer and freelance agency portfolios in plain HTML, CSS and JavaScript. Light and dark, accessible, one content file each.">
   <meta property="og:url" content="https://asimcreative.github.io/portfolio-templates-pack/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://asimcreative.github.io/portfolio-templates-pack/docs/screenshot.png">
+  <meta property="og:image:alt" content="The Portfolio Templates Pack gallery with live previews of the five templates">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Portfolio Templates Pack", "url": "https://asimcreative.github.io/portfolio-templates-pack/", "description": "Five free, responsive single-page portfolio website templates for a developer, designer, photographer, writer and freelance agency, in plain HTML, CSS and vanilla JavaScript.", "codeRepository": "https://github.com/asimcreative/portfolio-templates-pack", "programmingLanguage": ["HTML", "CSS", "JavaScript"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "image": "https://asimcreative.github.io/portfolio-templates-pack/docs/screenshot.png", "author": {"@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev", "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative/"]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these portfolio templates free to use?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All five templates are MIT licensed, so you can use them for your own portfolio or for client and commercial projects. A credit link is welcome but not required."}}, {"@type": "Question", "name": "Do I need a framework, Node.js or a build step?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each template is plain HTML, CSS and vanilla JavaScript. Node.js is only used for the optional preview server, the static export and the tests."}}, {"@type": "Question", "name": "How do I change the text, projects and prices?", "acceptedAnswer": {"@type": "Answer", "text": "Edit the template's content.js file. Names, projects, photos, prices, links and FAQ answers all live there, and the page is rendered from it."}}, {"@type": "Question", "name": "Does the contact form work on static hosting?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The forms open the visitor's email app with the message ready to send through a mailto: link. You can point them at Formspree, Netlify Forms or your own endpoint instead."}}, {"@type": "Question", "name": "Can search engines read the content?", "acceptedAnswer": {"@type": "Answer", "text": "Run npm run export to get pre-rendered pages with the content inside the HTML, which crawlers and visitors without JavaScript can read."}}]}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121216'/%3E%3Crect x='6' y='7' width='9' height='8' rx='2' fill='%234ade80'/%3E%3Crect x='17' y='7' width='9' height='8' rx='2' fill='%23ffd166'/%3E%3Crect x='6' y='17' width='9' height='8' rx='2' fill='%23e0b062'/%3E%3Crect x='17' y='17' width='9' height='8' rx='2' fill='%238c8cff'/%3E%3C/svg%3E">
   <script>
     document.documentElement.classList.add('js');
@@ -119,6 +125,26 @@
         <li><strong>Edit <code>content.js</code></strong>: your name, projects, prices and links. Update the title and description in <code>index.html</code> to match.</li>
         <li><strong>Upload</strong> the folder to GitHub Pages, Netlify, cPanel or any static host. Run <code>npm run export</code> if you also want a pre-rendered copy that works without JavaScript.</li>
       </ol>
+    </section>
+    <section class="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">About this template pack</h2>
+        <p>Portfolio Templates Pack is a free, open-source set of five single-page portfolio website templates for a developer, designer, photographer, writer and freelance agency. Each one is plain HTML, CSS and vanilla JavaScript with light and dark mode, no external requests, and all of its content in one <code>content.js</code> file.</p>
+        <p>It is built and maintained by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>, a Laravel engineer in Karachi, Pakistan, and the code is on <a href="https://github.com/asimcreative/portfolio-templates-pack">GitHub</a> under the MIT licence.</p>
+      </div>
+      <div class="faq">
+        <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>Are these portfolio templates free to use?</h3>
+          <p>Yes. All five templates are MIT licensed, so you can use them for your own portfolio or for client and commercial projects. A credit link is welcome but not required.</p>
+          <h3>Do I need a framework, Node.js or a build step?</h3>
+          <p>No. Each template is plain HTML, CSS and vanilla JavaScript. Node.js is only used for the optional preview server, the static export and the tests.</p>
+          <h3>How do I change the text, projects and prices?</h3>
+          <p>Edit the template's <code>content.js</code> file. Names, projects, photos, prices, links and FAQ answers all live there, and the page is rendered from it.</p>
+          <h3>Does the contact form work on static hosting?</h3>
+          <p>Yes. The forms open the visitor's email app with the message ready to send through a <code>mailto:</code> link. You can point them at Formspree, Netlify Forms or your own endpoint instead.</p>
+          <h3>Can search engines read the content?</h3>
+          <p>Run <code>npm run export</code> to get pre-rendered pages with the content inside the HTML, which crawlers and visitors without JavaScript can read.</p>
+      </div>
     </section>
   </main>
 

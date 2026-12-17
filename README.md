@@ -6,7 +6,7 @@ Five free, responsive **single-page portfolio website templates** for a **develo
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 ![HTML CSS JS](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JS-orange)
-![Tests](https://img.shields.io/badge/tests-node%20--test-blue)
+[![CI](https://github.com/asimcreative/portfolio-templates-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/portfolio-templates-pack/actions/workflows/ci.yml)
 
 **Live demo:** <https://asimcreative.github.io/portfolio-templates-pack/>
 
@@ -40,7 +40,7 @@ cd portfolio-templates-pack
 npm start          # optional: static server at http://127.0.0.1:8080/
 ```
 
-`npm start` runs a tiny zero-dependency server (Node 20+). You can also double-click any `index.html`, because the content is loaded with ordinary script tags.
+`npm start` runs a tiny zero-dependency server. You can also double-click any `index.html`, because the content is loaded with ordinary script tags.
 
 ## Make one yours
 
@@ -105,7 +105,7 @@ npm install
 npm test
 ```
 
-`npm test` runs `node --test` (Node 20+) with 200+ checks:
+`npm test` runs `node --test` (Node 22.22+ or 24.8+; CI runs it on Node 22 and 24) with 200+ checks:
 
 - **content**: every `content.js` has its required fields and list items, placeholder contact details only, and `index.html` meta matches the content file;
 - **render**: the pure render functions run in a sandbox; one `h1`, every nav link lands on a section, unique ids, labelled form controls, **HTML escaping**, blocked `javascript:` links, and the helpers (`formatPrice`, `formatMoney`, `formatDate`, `readingMinutes`, gallery filtering, cover colours);

@@ -66,8 +66,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 main:focus { outline: none; }
 
-.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
-.narrow { width: min(100% - 2.5rem, 48rem); }
+.wrap { width: calc(100% - 2 * clamp(1.25rem, 3vw, 3rem)); margin-inline: auto; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -206,6 +205,7 @@ main:focus { outline: none; }
 
 /* ---------- faq ---------- */
 
+.faq { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); column-gap: 3rem; align-items: start; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { position: relative; padding: 1.15rem 2.5rem 1.15rem 0; font-weight: 700; font-size: 1.1rem; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }

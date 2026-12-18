@@ -17,7 +17,9 @@
 
   /** Allow http(s), mailto, tel, #anchors and relative paths. Anything else (javascript:, data:) becomes "#". */
   function safeUrl(url) {
-    const value = String(url == null ? '' : url).trim();
+    // Browsers drop tabs and line breaks inside a URL and control characters
+    // around it, so "java\tscript:" must be caught as "javascript:".
+    const value = String(url == null ? '' : url).replace(/[\t\n\r]/g, '').replace(/^[\x00-\x20]+|[\x00-\x20]+$/g, '');
     if (/^(https?:|mailto:|tel:)/i.test(value)) return value;
     if (/^[a-z][a-z\d+.-]*:/i.test(value)) return '#';
     return value || '#';

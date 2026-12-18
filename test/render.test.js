@@ -77,6 +77,10 @@ for (const dir of templateDirs()) {
     assert.equal(api.safeUrl('javascript:alert(1)'), '#');
     assert.equal(api.safeUrl(' JavaScript:alert(1)'), '#');
     assert.equal(api.safeUrl('data:text/html,hi'), '#');
+    assert.equal(api.safeUrl('java\tscript:alert(1)'), '#');
+    assert.equal(api.safeUrl('java\nscript:alert(1)'), '#');
+    assert.equal(api.safeUrl('\x01javascript:alert(1)'), '#');
+    assert.equal(api.safeUrl('\u0000 javascript:alert(1)'), '#');
     assert.equal(api.safeUrl('https://example.com/a'), 'https://example.com/a');
     assert.equal(api.safeUrl('mailto:hello@example.com'), 'mailto:hello@example.com');
     assert.equal(api.safeUrl('#contact'), '#contact');

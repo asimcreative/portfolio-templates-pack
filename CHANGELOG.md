@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Security
+
+- `safeUrl()` in all five templates now removes tabs and line breaks inside a link and control characters around it before checking the scheme, the same way browsers read URLs. Before, a link such as `java\tscript:alert(1)` passed the check and would run as a `javascript:` URL when clicked.
+
 ## 1.0.0 - 2026-12-16
 
 First public release.

@@ -1,6 +1,6 @@
 {
   "name": "portfolio-templates-pack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Five free single-page portfolio website templates (developer, designer, photographer, writer, freelance agency) in plain HTML, CSS and vanilla JavaScript. All content lives in one file per template.",
   "private": true,
   "type": "module",

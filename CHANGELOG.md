@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## Unreleased
 
+### Fixed
+
+- Photographer: a photo without a `location` or `year` showed ", 2025" in the gallery and "undefined, 2025" in the lightbox. The caption now leaves the missing part out.
+- Photographer: moving to the next or previous photo in the lightbox is now announced to screen readers (title, place and year). Before, the picture changed silently.
+
 ### Security
 
 - `safeUrl()` in all five templates now removes tabs and line breaks inside a link and control characters around it before checking the scheme, the same way browsers read URLs. Before, a link such as `java\tscript:alert(1)` passed the check and would run as a `javascript:` URL when clicked.

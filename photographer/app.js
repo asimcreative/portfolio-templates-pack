@@ -154,6 +154,11 @@
     }, []);
   }
 
+  /** "Hunza, 2025", or just the part that is filled in. */
+  function photoMeta(photo) {
+    return [photo.location, photo.year].filter(Boolean).join(', ');
+  }
+
   function formatPrice(amount, locale, currency) {
     return new Intl.NumberFormat(locale || 'en-PK', { style: 'currency', currency: currency || 'PKR', maximumFractionDigits: 0 }).format(amount);
   }
@@ -197,7 +202,7 @@
       <li data-photo-item>
         <figure class="photo">
           <button class="photo-btn" type="button" data-photo="${i}" aria-haspopup="dialog">${renderArt(photo, `g${i}`, false)}<span class="visually-hidden">View larger: ${esc(photo.title)}</span></button>
-          <figcaption><span class="photo-title">${esc(photo.title)}</span> <span class="photo-meta">${esc(photo.location)}, ${esc(photo.year)}</span></figcaption>
+          <figcaption><span class="photo-title">${esc(photo.title)}</span> <span class="photo-meta">${esc(photoMeta(photo))}</span></figcaption>
         </figure>
       </li>`)}
     </ul>
@@ -205,7 +210,7 @@
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-art" data-lightbox-art></div>
     <div class="lightbox-bar">
-      <div>
+      <div aria-live="polite" aria-atomic="true">
         <h3 id="lightbox-title" data-lightbox-title>${esc(g.heading)}</h3>
         <p data-lightbox-meta></p>
       </div>
@@ -323,7 +328,7 @@
       current = index;
       art.innerHTML = renderArt(photo, 'lightbox', true);
       title.textContent = photo.title;
-      meta.textContent = `${photo.location}, ${photo.year}`;
+      meta.textContent = photoMeta(photo);
       count.textContent = `${visible.indexOf(index) + 1} / ${visible.length}`;
     };
     const step = (direction) => {
@@ -349,7 +354,7 @@
 
   const slots = { brand: renderBrand, nav: renderNav, main: renderMain, footer: renderFooter };
   const behaviours = [initGallery];
-  const extras = { renderMain, renderArt, categoriesOf, visibleIndexes, formatPrice, safeColor };
+  const extras = { renderMain, renderArt, categoriesOf, visibleIndexes, photoMeta, formatPrice, safeColor };
 
   /* ---------- behaviour (browser only) ---------- */
 

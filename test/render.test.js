@@ -155,6 +155,21 @@ test('photographer: categories, filtering and placeholder art', () => {
   assert.match(api.renderArt({ ratio: 'portrait', scene: 'city' }, 'p', false), /viewBox="50 0 200 260"/);
 });
 
+test('photographer: a caption leaves out a missing place or year', () => {
+  const { api, content } = loadTemplate('photographer');
+  assert.equal(api.photoMeta({ location: 'Hunza', year: 2025 }), 'Hunza, 2025');
+  assert.equal(api.photoMeta({ location: 'Hunza' }), 'Hunza');
+  assert.equal(api.photoMeta({ year: 2025 }), '2025');
+  assert.equal(api.photoMeta({}), '');
+  const gallery = { ...content.gallery, photos: [{ title: 'Studio', category: 'Portraits', year: 2025, alt: 'A studio' }] };
+  assert.match(api.renderMain({ ...content, gallery }), /<span class="photo-meta">2025<\/span>/);
+});
+
+test('photographer: screen readers hear the new photo when the lightbox moves on', () => {
+  const { api, content } = loadTemplate('photographer');
+  assert.match(api.renderMain(content), /<div aria-live="polite" aria-atomic="true">\s*<h3 id="lightbox-title" data-lightbox-title>[^<]*<\/h3>\s*<p data-lightbox-meta><\/p>\s*<\/div>/);
+});
+
 test('photographer: prices are shown in rupees', () => {
   const { api } = loadTemplate('photographer');
   assert.equal(api.formatPrice(25000, 'en-PK', 'PKR'), 'Rs 25,000');

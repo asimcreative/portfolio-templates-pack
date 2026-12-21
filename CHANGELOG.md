@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - Photographer: a photo without a `location` or `year` showed ", 2025" in the gallery and "undefined, 2025" in the lightbox. The caption now leaves the missing part out.
 - Photographer: moving to the next or previous photo in the lightbox is now announced to screen readers (title, place and year). Before, the picture changed silently.
+- README: the steps for sending the contact form to a form service left out `method="post"`. Followed as written, the browser sent a GET request with the message in the URL.
 
 ### Security
 

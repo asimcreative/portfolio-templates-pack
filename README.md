@@ -75,7 +75,7 @@ npm start          # optional: static server at http://127.0.0.1:8080/
 | Pieces in Urdu (writer) | `writing.items[]` | Set `lang: 'ur', dir: 'rtl'`. Dates use `meta.locale` and reading time uses `meta.wordsPerMinute`. |
 | Currencies (agency) | `meta.currencies` and `pricing.plans[].prices` | The first currency is the default. Give every plan a price for every currency code; remove one currency to hide the toggle. |
 | Package prices (photographer) | `meta.locale`, `meta.currency` | Any ISO currency works, for example `en-AE` and `AED`. |
-| Contact form | `contact` and `person.email` | Extra form fields are listed in the email body. To post to a form service instead, remove `data-contact-form` from the form in `app.js` and set its `action`. |
+| Contact form | `contact` and `person.email` | Extra form fields are listed in the email body. To post to a form service instead, change the `<form>` tag in `app.js` as shown in the [FAQ](#does-the-contact-form-send-email-without-a-backend). |
 
 ## Static export (no JavaScript needed to read)
 
@@ -135,7 +135,13 @@ So you can update your portfolio by editing one tidy data file, and so the same 
 
 ### Does the contact form send email without a backend?
 
-The forms open the visitor's email app with the message ready to send (`mailto:`), so they work on GitHub Pages and other static hosts. To post to Formspree, Netlify Forms or your own endpoint, remove `data-contact-form` from the form in `app.js` and set its `action`.
+The forms open the visitor's email app with the message ready to send (`mailto:`), so they work on GitHub Pages and other static hosts. To post to a form service or your own endpoint, edit the `<form>` tag in `app.js`: remove `data-contact-form`, set `action` to the address the service gives you and add `method="post"`. For example, in the developer template:
+
+```html
+<form class="contact-form" action="https://forms.example.com/your-form-id" method="post">
+```
+
+Do not leave out `method="post"`: without it the browser sends the form as a GET request, which puts the visitor's name, email and message in the page address, and form services expect a POST.
 
 ### How do I add a section?
 

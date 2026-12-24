@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Security
+
+- `npm start`: the preview server now answers 404 for dotfiles and dot folders such as `/.git/config`. Before, it served any file inside the project folder, so a server started with `HOST=0.0.0.0` exposed the repository history to the network.
+
 ## 1.0.1 - 2026-12-21
 
 ### Fixed

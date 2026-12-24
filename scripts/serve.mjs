@@ -33,6 +33,12 @@ const server = createServer(async (request, response) => {
     let pathname = decodeURIComponent(url.pathname);
     if (pathname.endsWith('/')) pathname += 'index.html';
 
+    // Dotfiles and dot folders (.git, .github, .env ...) are not part of the site.
+    if (pathname.split(/[\\/]+/).some((part) => part.startsWith('.'))) {
+      response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
+      return;
+    }
+
     const file = normalize(join(root, pathname));
     if (file !== root && !file.startsWith(root.endsWith(sep) ? root : root + sep)) {
       response.writeHead(403).end('Forbidden');
